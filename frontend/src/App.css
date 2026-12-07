@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #eef1f4; color: #111827; }
+.app { max-width: 980px; margin: 0 auto; padding: 16px; }
+header { margin-bottom: 16px; background: #0f2040; color: #ffffff; border-radius: 8px; padding: 16px 18px; }
+header h1 { margin: 0 0 4px; font-size: 1.4rem; font-weight: 800; color: #ffffff; }
+header p { margin: 0; color: #dbe4f0; font-size: 0.95rem; }
+.card { background: #fff; border: 1px solid #c8d2dc; border-radius: 8px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(15, 32, 64, 0.12); }
+.card h2 { margin-top: 0; margin-bottom: 10px; font-size: 1.15rem; font-weight: 800; color: #0f2040; border-bottom: 2px solid #1f3864; padding-bottom: 6px; }
+.card h3 { margin-bottom: 8px; font-size: 0.95rem; font-weight: 700; color: #0f2040; }
+.mode-line { color: #111827; font-size: 0.95rem; }
+.mode-line strong { color: #0f2040; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+button, select, input { font: inherit; font-size: 16px; padding: 10px 12px; min-height: 44px; border-radius: 6px; border: 1px solid #94a3b8; background: #fff; color: #111827; }
+select { min-width: 180px; }
+.row select, .row input { flex: 1 1 160px; }
+input::placeholder { color: #475569; }
+button { background: #1f3864; color: #fff; border-color: #1f3864; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.danger-btn { background: #b3261e; border-color: #b3261e; }
+.banner { padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; }
+.banner.error { background: #fdecea; color: #7a1f1a; border: 1px solid #f5c6c0; }
+.banner.ok { background: #e6f4ec; color: #14532d; border: 1px solid #bfe3cc; }
+.badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #fff3cd; color: #664d03; font-size: 0.8rem; }
+.badge.danger { background: #fdecea; color: #7a1f1a; }
+.intersection { display: grid; grid-template-columns: 1fr 110px 1fr; grid-template-rows: 64px 110px 64px; gap: 0; max-width: 420px; margin: 0 auto 14px; background: #334155; border-radius: 8px; overflow: hidden; color: #fff; }
+.intersection .arm { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-weight: 700; font-size: 0.85rem; }
+.intersection .centre { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1e293b; font-weight: 800; font-size: 0.9rem; text-align: center; }
+.intersection .lamp { width: 26px; height: 26px; border: 2px solid #fff; }
+.intersection .corner { background: #eef1f4; }
+.signals-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.signals-panel { flex: 1; min-width: 260px; border: 1px solid #e3e8ed; border-radius: 6px; padding: 10px; }
+.signals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lamp-box { display: flex; align-items: center; gap: 8px; }
+.lamp { width: 20px; height: 20px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0, 0, 0, 0.2); }
+.lamp-label { font-size: 0.9rem; }
+.queues { display: flex; flex-wrap: wrap; gap: 8px; }
+.queue-box { flex: 1; min-width: 120px; border: 1px solid #e3e8ed; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.queue-count { font-size: 1.6rem; font-weight: 700; }
+.hint { color: #5a6b7a; font-size: 0.9rem; }
+.stress-result { font-size: 0.9rem; color: #1c2733; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eef1f4; vertical-align: top; }
+th { background: #f4f6f8; }
+@media (max-width: 640px) {
+  .signals-grid { grid-template-columns: 1fr; }
+  table { font-size: 0.8rem; }
+  .row { flex-direction: column; align-items: stretch; }
+  .row select, .row input, .row button { width: 100%; }
+}
+option { font-size: 18px; line-height: 1.6; padding: 10px 12px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.seg-label { font-weight: 700; color: #0f2040; font-size: 0.95rem; margin-right: 4px; }
+.seg button { background: #fff; color: #0f2040; border: 1.5px solid #94a3b8; font-size: 15px; font-weight: 700; min-height: 44px; }
+.seg button.active { background: #1f3864; color: #fff; border-color: #1f3864; }
+.seg button.small { font-size: 13px; font-weight: 700; min-height: 36px; padding: 6px 9px; }
