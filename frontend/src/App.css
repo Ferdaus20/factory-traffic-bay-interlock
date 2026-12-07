@@ -1,3 +1,6 @@
+/* Plain, professional operator console styling. No framework, no images.
+   High contrast on purpose: dark navy headings on white cards, dark
+   body text on a light-grey page. Never use pale grey for headings. */
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #eef1f4; color: #111827; }
 .app { max-width: 980px; margin: 0 auto; padding: 16px; }
@@ -11,9 +14,19 @@ header p { margin: 0; color: #dbe4f0; font-size: 0.95rem; }
 .mode-line strong { color: #0f2040; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
 button, select, input { font: inherit; font-size: 16px; padding: 10px 12px; min-height: 44px; border-radius: 6px; border: 1px solid #94a3b8; background: #fff; color: #111827; }
-select { min-width: 180px; }
+select { min-width: 180px; background: #fff; }
+option { font-size: 18px; line-height: 1.6; padding: 10px 12px; }
 .row select, .row input { flex: 1 1 160px; }
 input::placeholder { color: #475569; }
+/* Segmented buttons replace the tiny native dropdown lists for the
+   main controls: a button is drawn by our CSS, so its size is
+   guaranteed, unlike a native <select> list which the browser/OS
+   renders at its own tiny size. */
+.seg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.seg-label { font-weight: 700; color: #0f2040; font-size: 0.95rem; margin-right: 4px; }
+.seg button { background: #fff; color: #0f2040; border: 1.5px solid #94a3b8; font-size: 15px; font-weight: 700; min-height: 44px; }
+.seg button.active { background: #1f3864; color: #fff; border-color: #1f3864; }
+.seg button.small { font-size: 13px; font-weight: 700; min-height: 36px; padding: 6px 9px; }
 button { background: #1f3864; color: #fff; border-color: #1f3864; cursor: pointer; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 button.danger-btn { background: #b3261e; border-color: #b3261e; }
@@ -22,6 +35,9 @@ button.danger-btn { background: #b3261e; border-color: #b3261e; }
 .banner.ok { background: #e6f4ec; color: #14532d; border: 1px solid #bfe3cc; }
 .badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #fff3cd; color: #664d03; font-size: 0.8rem; }
 .badge.danger { background: #fdecea; color: #7a1f1a; }
+/* Simple visual intersection: a dark road cross with a lamp on each arm.
+   This is the live picture of the junction, not decoration — the lamp
+   colour on each arm is the actual signal for that direction. */
 .intersection { display: grid; grid-template-columns: 1fr 110px 1fr; grid-template-rows: 64px 110px 64px; gap: 0; max-width: 420px; margin: 0 auto 14px; background: #334155; border-radius: 8px; overflow: hidden; color: #fff; }
 .intersection .arm { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-weight: 700; font-size: 0.85rem; }
 .intersection .centre { display: flex; flex-direction: column; align-items: center; justify-content: center; background: #1e293b; font-weight: 800; font-size: 0.9rem; text-align: center; }
@@ -47,9 +63,3 @@ th { background: #f4f6f8; }
   .row { flex-direction: column; align-items: stretch; }
   .row select, .row input, .row button { width: 100%; }
 }
-option { font-size: 18px; line-height: 1.6; padding: 10px 12px; }
-.seg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
-.seg-label { font-weight: 700; color: #0f2040; font-size: 0.95rem; margin-right: 4px; }
-.seg button { background: #fff; color: #0f2040; border: 1.5px solid #94a3b8; font-size: 15px; font-weight: 700; min-height: 44px; }
-.seg button.active { background: #1f3864; color: #fff; border-color: #1f3864; }
-.seg button.small { font-size: 13px; font-weight: 700; min-height: 36px; padding: 6px 9px; }

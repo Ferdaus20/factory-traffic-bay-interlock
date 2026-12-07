@@ -1,8 +1,11 @@
+/* Clean base styles only. The Vite template stylesheet was removed:
+   it set pale grey text, huge headings and a centred 1126px #root,
+   which made the console headings almost invisible. */
 :root {
-    color-scheme: light;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: #111827;
-    background: #eef1f4;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #111827;
+  background: #eef1f4;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: #eef1f4; color: #111827; }

@@ -1,0 +1,40 @@
+# Render Blueprint — Factory Traffic & Bay Interlock (backend only).
+# Use it via Render Dashboard > New > Blueprint, or create the Web Service
+# manually with the same values (see DEPLOY.md).
+# The frontend is deployed separately on Vercel (see vercel.json / DEPLOY.md).
+
+services:
+  - type: web
+    name: factory-traffic-bay-interlock
+    env: python
+    region: singapore
+    plan: free
+    # The Django project lives in backend/; Render runs all commands there.
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py migrate
+    # Single worker on purpose: SQLite has a single writer. Two gunicorn
+    # workers would each hold their own per-junction lock in memory and
+    # write to the same SQLite file, re-introducing the write-lock races
+    # documented in README section 1. One worker + 4 threads is enough
+    # for this demo, and the per-junction RLock still serialises writes.
+    startCommand: gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      # Render sets this automatically for the service's own hostname.
+      # Add your Vercel frontend URL to CORS below — the backend also
+      # allows any https://*.vercel.app origin (see settings.py), so
+      # you do not need to know the Vercel URL before deploying.
+      # Fill DJANGO_ALLOWED_HOSTS in the Render dashboard with:
+      #   factory-traffic-bay-interlock.onrender.com
+      # (replace with your actual Render hostname if it differs).
+      # Trade-off: using "*" here would also work, but it weakens
+      # Django's Host-header protection, so the hostname is preferred.
+      - key: DJANGO_ALLOWED_HOSTS
+        value: factory-traffic-bay-interlock.onrender.com
+      - key: CORS_ALLOWED_ORIGINS
+        value: http://localhost:5173,http://127.0.0.1:5173

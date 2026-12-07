@@ -30,6 +30,25 @@ Open http://localhost:5173. The backend seeds **Junction A** on the first
 request. No PostgreSQL/MySQL server is needed (SQLite by default — see
 section 4 for why, and how to swap it).
 
+## Live Demo (deployment)
+
+**There is no live demo URL yet — the form's Live Demo field is blank
+until one is deployed, and no URL has been invented.**
+
+To deploy one yourself, follow [DEPLOY.md](DEPLOY.md): backend on
+Render (free tier, `render.yaml` + gunicorn in this repo) and frontend
+on Vercel (`frontend/vercel.json`), with `VITE_API_URL` set in Vercel
+to the Render backend URL + `/api`. The backend already allows any
+`https://*.vercel.app` origin, so you do not need the Vercel URL in
+advance.
+
+Two things to know before you share the link: Render's free tier
+sleeps after ~15 minutes idle, so the first visit takes about 50
+seconds to wake up; and SQLite on Render free tier is ephemeral —
+data (extra junctions, queues, audit history) resets on redeploy or
+restart, and Junction A is re-seeded on startup. That is expected for
+this demo, not a bug. See DEPLOY.md for the full notes.
+
 Verify it works: `python3 scripts/smoke_test.py` (backend must be running).
 It runs 19 checks — telemetry dedup, out-of-order sequences, malformed
 payloads, queue floor at 0, manual/emergency arbitration, controller
@@ -298,9 +317,12 @@ that is the intended behaviour, not a bug.
 - **Background ticker:** implemented in `traffic/ticker.py` but disabled
   by default (section 1) — phases advance on read requests instead.
 - **No real PLC hardware:** the controller is simulated, as the spec allows.
-- **No live demo / deployed URL:** the app was tested locally only
-  (backend on :8000, frontend on :5173). The submission form's live-demo
-  field is left blank rather than inventing a URL.
+- **No live demo / deployed URL yet:** the app was tested locally only
+  (backend on :8000, frontend on :5173). Deployment config for
+  Render + Vercel is now in the repo (`render.yaml`, `frontend/vercel.json`,
+  [DEPLOY.md](DEPLOY.md)), but no URL exists until someone runs those
+  steps. The submission form's live-demo field is left blank rather
+  than inventing a URL.
 - **No per-vehicle queue table:** queues are counts per direction (see
   assumption 5). **No auth** (see assumption 7).
 
@@ -312,7 +334,9 @@ that is the intended behaviour, not a bug.
 3. MQTT transport alongside REST, using the same domain engine.
 4. Re-enable the ticker + `select_for_update()` on PostgreSQL.
 5. Authentication and an operator role for manual override.
-6. Deploy backend + frontend (e.g. Render/Vercel) and fill in the live-demo URL.
+6. Deploy backend + frontend using [DEPLOY.md](DEPLOY.md) (Render/Vercel)
+   and fill in the live-demo URL — the config is done, the actual
+   deploy is still to be run.
 
 ---
 
